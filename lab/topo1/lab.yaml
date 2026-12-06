@@ -39,6 +39,7 @@ vm:
   pe1:
     type: vjunosrouter
     ip_address: 192.168.250.101
+    console: 6801
     port:
       lo0:
         inet: 10.1.255.1/32
@@ -48,6 +49,7 @@ vm:
   pe2:
     type: vjunosrouter
     ip_address: 192.168.250.102
+    console: 6802
     port:
       lo0:
         inet: 10.1.255.2/32
@@ -57,6 +59,7 @@ vm:
   pe3:
     type: vjunosrouter
     ip_address: 192.168.250.103
+    console: 6803
     port:
       lo0:
         inet: 10.1.255.3/32
@@ -66,6 +69,7 @@ vm:
   p1:
     type: vjunosrouter
     ip_address: 192.168.250.111
+    console: 6811
     port:
       lo0:
         inet: 10.1.255.11/32
@@ -73,6 +77,7 @@ vm:
   p2:
     type: vjunosrouter
     ip_address: 192.168.250.112
+    console: 6812
     port:
       lo0:
         inet: 10.1.255.12/32

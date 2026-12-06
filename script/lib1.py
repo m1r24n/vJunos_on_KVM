@@ -808,6 +808,7 @@ def define_vm(d1):
             print("creating network devices configuration")
             # create_netdev_config(d1)
             data1={}
+            data1['console'] = d1['vm'][i]['console']
             if d1['vm'][i]['type'] in  ['vjunosswitch','vjunosrouter']:
                 #cmd="virsh capabilities"
                 #cpu_model = xmltodict.parse(subprocess.check_output(cmd,shell=True).decode())['capabilities']['host']['cpu']['model'].split("-")[0]

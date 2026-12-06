@@ -1,6 +1,6 @@
 ---
 disk: 
-  vjunosrouter: /disk3/vjunos/vJunos-router-25.4R1.12.qcow2
+  vjunosrouter: /disk3/vjunos/vJunos-router-25.4R1.12.qcow2s  
 vm_dir: /disk2/vm/bng
 mgmt:
   bridge: br0

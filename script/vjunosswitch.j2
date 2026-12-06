@@ -29,6 +29,7 @@ virt-install --name {{name}} --disk {{disk}},device=disk \
     --xml './devices/interface[{{ interfaces[intf].index }}]/mtu/@size=9500' \
     {% endif -%}
 {% endfor -%}
-    --console pty,target_type=serial \
+    --console tcp,host=0.0.0.0:{{console}},source.mode=bind,protocol.type=telnet \
     --noautoconsole --hvm --accelerate  --vnc \
     --virt-type=kvm --import --boot hd --noreboot
+    {# --console pty,target_type=serial \ #}
