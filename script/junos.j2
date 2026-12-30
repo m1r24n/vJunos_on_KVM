@@ -37,9 +37,17 @@ system {
         }
     }
 }
-{% if type == 'vjunosrouter' or type == 'vjunosswitch' -%}
+{% if type == 'vjunosswitch' -%}
 chassis {
     evpn-vxlan-default-switch-support;
+    network-services enhanced-ip;
+}
+system {
+    commit synchronize;
+}
+{% endif -%}
+{% if type == 'vjunosrouter' -%}
+chassis {
     network-services enhanced-ip;
 }
 
@@ -211,6 +219,7 @@ routing-instances {
         }
     }
 }
+{% if protocols -%}
 protocols {
     lldp {
         interface all;
@@ -301,6 +310,7 @@ protocols {
     }
     {% endif %}
 }
+{% endif -%}
 
 
 

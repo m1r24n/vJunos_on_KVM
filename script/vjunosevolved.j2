@@ -40,7 +40,11 @@ virt-install --name {{name}} \
     --xml './devices/interface[{{ interfaces[intf].index }}]/mtu/@size=9500' \
     {% endif -%}
 {% endfor -%}
+    {% if console -%}
     --console tcp,host=0.0.0.0:{{console}},source.mode=bind,protocol.type=telnet \
+    {% else -%}
+    --console pty,target_type=serial \
+    {% endif -%}
     --noautoconsole --hvm --accelerate  --vnc \
     --virt-type=kvm --import --boot hd --noreboot
     {# --console pty,target_type=serial \ #}

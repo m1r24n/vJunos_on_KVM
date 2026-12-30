@@ -75,6 +75,7 @@ def add_address2intf(d1):
     # bit 6 : mpls, 0b001000000, 0x40
     # bit 7 : ldp,  0b010000000, 0x80
     # bit 8 : rsvp, 0b100000000, 0x100
+    # ipv4, OSPF 0b10001
     num_link_with_ipv4 = 0
     num_link_with_ipv6 = 0
     for i in d1['fabric']['topology']:
@@ -358,7 +359,8 @@ def create_netdev_config(d1):
             p1['type']= d1['vm'][i]['type']
             p1['ip_address']=f"{d1['vm'][i]['ip_address']}/{d1['ip_pool']['subnet'].split('/')[1]}"
             p1['gateway']=d1['ip_pool']['gateway']
-            p1['protocols']=d1['vm'][i]['protocols']
+            if 'protocols' in d1['vm'][i].keys():
+                p1['protocols']=d1['vm'][i]['protocols']
             if 'router-id' in d1['vm'][i].keys():
                 p1['router_id'] = d1['vm'][i]['router-id']
             if 'lo0' in d1['vm'][i]:
@@ -445,9 +447,11 @@ def create_vsrx_config_cdrom(d1,i):
     dst_file = f"{d1['DEST_DIR']}/iso/juniper.conf"
     # dir_path = pathlib.Path(iso_dir)
     # dir_path.mkdir(parents=True, exist_ok=True)
+    if not os.path.exists(d1['vm_dir']):
+        os.makedirs(d1['vm_dir'])
     if not os.path.isdir(iso_dir):
       # os.remove(d1['DEST_DIR'])
-      os.makedirs(iso_dir)
+        os.makedirs(iso_dir)
     # else:
     #     print(f"DEST_DIR {d1['DEST_DIR']} is exist")
     #print(f"source file {src_file}, destination file {dst_file}")
@@ -808,7 +812,10 @@ def define_vm(d1):
             print("creating network devices configuration")
             # create_netdev_config(d1)
             data1={}
-            data1['console'] = d1['vm'][i]['console']
+            if 'console' not in d1['vm'][i].keys():
+                d1['vm'][i]['console'] = 0
+            else:
+                data1['console'] = d1['vm'][i]['console']
             if d1['vm'][i]['type'] in  ['vjunosswitch','vjunosrouter']:
                 #cmd="virsh capabilities"
                 #cpu_model = xmltodict.parse(subprocess.check_output(cmd,shell=True).decode())['capabilities']['host']['cpu']['model'].split("-")[0]

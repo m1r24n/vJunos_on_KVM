@@ -1,0 +1,214 @@
+---
+disk: 
+  vjunosrouter: /disk2/vm/images/vJunos-router-26.2R1.7.qcow2
+  vjunosswitch: /disk2/vm/images/vJunos-switch-26.2R1.7.qcow2
+  vsrx: /disk2/vm/images/junos-vsrx3-x86-64-26.2R1.7.qcow2
+  # vaoscx: /disk2/vm/images/arubaoscx-disk-image.qcow2
+  # sonic: /disk2/vm/images/sonic-vm.qcow2
+vm_dir: /disk2/vm/dc1
+mgmt:
+  bridge: br0
+junos_login:
+  user: admin
+  password: pass01
+  ssh_key_name: id_rsa
+ip_pool:
+  subnet: 192.168.250.0/24
+  gateway: 192.168.250.254
+  option-150: 192.168.250.254
+  dns: 192.168.1.1
+  range: 
+    min: 192.168.250.100
+    max: 192.168.250.200
+# fabric:
+#   inet_prefix: 10.1.100.0/24
+#   #ipv6_prefix: fc00:dead:beef:ffff:ffff::/80
+#   topology:
+#   - [pe1,ge-0/0/1,p1,ge-0/0/0,0x1cd]
+#   - [pe1,ge-0/0/2,p2,ge-0/0/0,0x1cd]
+#   - [pe2,ge-0/0/1,p1,ge-0/0/1,0x1cd]
+#   - [pe2,ge-0/0/2,p2,ge-0/0/1,0x1cd]
+#   - [pe3,ge-0/0/1,p1,ge-0/0/2,0x1cd]
+#   - [pe3,ge-0/0/2,p2,ge-0/0/2,0x1cd]
+#   - [p1,ge-0/0/3,p2,ge-0/0/3,0x1cd]
+#   - [p1,ge-0/0/4,p2,ge-0/0/4,0x1cd]
+vm:
+  sp1:
+    type: vjunosswitch
+    ip_address: 192.168.250.101
+    console: 6801
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge0
+      ge-0/0/1:
+        bridge: sp1_ge1
+      ge-0/0/2:
+        bridge: sp1_ge2
+      ge-0/0/3:
+        bridge: sp1_ge3
+      ge-0/0/4:
+        bridge: sp1_ge4
+      ge-0/0/5:
+        bridge: sp1_ge5
+      ge-0/0/6:
+        bridge: sp1_ge6
+      ge-0/0/7:
+        bridge: sp1_ge7
+  sp2:
+    type: vjunosswitch
+    ip_address: 192.168.250.102
+    console: 6802
+    port:
+      ge-0/0/0:
+        bridge: sp2_ge0
+      ge-0/0/1:
+        bridge: sp2_ge1
+      ge-0/0/2:
+        bridge: sp2_ge2
+      ge-0/0/3:
+        bridge: sp2_ge3
+      ge-0/0/4:
+        bridge: sp2_ge4
+      ge-0/0/5:
+        bridge: sp2_ge5
+      ge-0/0/6:
+        bridge: sp2_ge6
+      ge-0/0/7:
+        bridge: sp2_ge7
+  lf1:
+    type: vjunosswitch
+    ip_address: 192.168.250.111
+    console: 6811
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge1
+      ge-0/0/1:
+        bridge: sp2_ge1
+      ge-0/0/2:
+        bridge: lf1_ge2
+      ge-0/0/3:
+        bridge: lf1_ge3
+      ge-0/0/4:
+        bridge: lf1_ge4
+      ge-0/0/5:
+        bridge: lf1_ge5
+      ge-0/0/6:
+        bridge: lf1_ge6
+      ge-0/0/7:
+        bridge: lf1_ge7
+  lf2:
+    type: vjunosswitch
+    ip_address: 192.168.250.112
+    console: 6812
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge2
+      ge-0/0/1:
+        bridge: sp2_ge2
+      ge-0/0/2:
+        bridge: lf2_ge2
+      ge-0/0/3:
+        bridge: lf2_ge3
+      ge-0/0/4:
+        bridge: lf2_ge4
+      ge-0/0/5:
+        bridge: lf2_ge5
+      ge-0/0/6:
+        bridge: lf2_ge6
+      ge-0/0/7:
+        bridge: lf2_ge7
+  lf3:
+    type: vjunosswitch
+    ip_address: 192.168.250.113
+    console: 6813
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge3
+      ge-0/0/1:
+        bridge: sp2_ge3
+      ge-0/0/2:
+        bridge: lf3_ge2
+      ge-0/0/3:
+        bridge: lf3_ge3
+      ge-0/0/4:
+        bridge: lf3_ge4
+      ge-0/0/5:
+        bridge: lf3_ge5
+      ge-0/0/6:
+        bridge: lf3_ge6
+      ge-0/0/7:
+        bridge: lf3_ge7
+  lf4:
+    type: vjunosswitch
+    ip_address: 192.168.250.114
+    console: 6814
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge4
+      ge-0/0/1:
+        bridge: sp2_ge4
+      ge-0/0/2:
+        bridge: lf4_ge2
+      ge-0/0/3:
+        bridge: lf4_ge3
+      ge-0/0/4:
+        bridge: lf4_ge4
+      ge-0/0/5:
+        bridge: lf4_ge5
+      ge-0/0/6:
+        bridge: lf4_ge6
+      ge-0/0/7:
+        bridge: lf4_ge7
+  lf5:
+    type: vjunosswitch
+    ip_address: 192.168.250.115
+    console: 6815
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge5
+      ge-0/0/1:
+        bridge: sp2_ge5
+      ge-0/0/2:
+        bridge: lf5_ge2
+      ge-0/0/3:
+        bridge: lf5_ge3
+      ge-0/0/4:
+        bridge: lf5_ge4
+      ge-0/0/5:
+        bridge: lf5_ge5
+      ge-0/0/6:
+        bridge: lf5_ge6
+      ge-0/0/7:
+        bridge: lf5_ge7
+  lf6:
+    type: vjunosswitch
+    ip_address: 192.168.250.116
+    console: 6816
+    port:
+      ge-0/0/0:
+        bridge: sp1_ge6
+      ge-0/0/1:
+        bridge: sp2_ge6
+      ge-0/0/2:
+        bridge: lf6_ge2
+      ge-0/0/3:
+        bridge: lf6_ge3
+      ge-0/0/4:
+        bridge: lf6_ge4
+      ge-0/0/5:
+        bridge: lf6_ge5
+      ge-0/0/6:
+        bridge: lf6_ge6
+      ge-0/0/7:
+        bridge: lf6_ge7
+  srx1:
+    type: vsrx
+    ip_address: 192.168.250.117
+    console: 6817
+    port:
+      ge-0/0/0:
+        bridge: lf5_ge7
+      ge-0/0/1:
+        bridge: lf6_ge7
+      ge-0/0/2:
+        bridge: srx1_ge2
