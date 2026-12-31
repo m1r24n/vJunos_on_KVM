@@ -390,7 +390,11 @@ def create_netdev_config(d1):
                 os.makedirs(d1['DEST_DIR'])
             # else:
             #     print(f"DEST_DIR {d1['DEST_DIR']} is exist")
-            filename = f"{d1['DEST_DIR']}/{i}.conf"
+            if d1['vm'][i]['type'] == 'linuxrouter':
+                filename = f"{d1['DEST_DIR']}/{i}.sh"
+            else:
+                filename = f"{d1['DEST_DIR']}/{i}.conf"
+            
             with open(filename,"w") as f:
                 f.write(config1)
             if d1['vm'][i]['type'] == 'vsrx':

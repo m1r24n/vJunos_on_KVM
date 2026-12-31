@@ -8,11 +8,11 @@ disk:
 vm_dir: /disk2/vm/topo4
 mgmt:
   bridge: br0
-# ovs:
-# - pe1_ge0
-# - pe2_ge0
-# - pe3_ge0
-# - pe4_ge0
+ovs:
+- r1_eth2
+- r2_eth2
+- r3_eth2
+- r4_eth2
 junos_login:
   user: admin
   password: pass01
@@ -29,8 +29,10 @@ fabric:
   inet_prefix: 10.1.100.0/24
   #ipv6_prefix: fc00:dead:beef:ffff:ffff::/80
   topology:
-  - [r1,eth1,r2,eth1,0x11]
-  - [r2,eth2,r3,eth1,0x11]
+  - [r1,eth1,c1,eth1,0x11]
+  - [r2,eth1,c1,eth2,0x11]
+  - [r3,eth1,c1,eth3,0x11]
+  - [r4,eth1,c1,eth4,0x11]
 vm:
   r1:
     type: linuxrouter
@@ -46,6 +48,8 @@ vm:
     port:
       lo0:
         inet: 10.1.255.2/32
+      eth2: 
+        bridge: r2_eth2
   r3:
     type: linuxrouter
     ip_address: 192.168.250.103
@@ -54,6 +58,20 @@ vm:
         inet: 10.1.255.3/32
       eth2: 
         bridge: r3_eth2
+  r4:
+    type: linuxrouter
+    ip_address: 192.168.250.104
+    port:
+      lo0:
+        inet: 10.1.255.4/32
+      eth2: 
+        bridge: r4_eth2
+  c1:
+    type: linuxrouter
+    ip_address: 192.168.250.105
+    port:
+      lo0:
+        inet: 10.1.255.5/32
 lxc:
   cl1:
     type: alpine

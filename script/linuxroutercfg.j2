@@ -28,7 +28,7 @@ network:
             {% if interfaces[intf].inet -%}
             - {{ interfaces[intf].inet }}
             {% endif -%}
-            {% if interfaces[intf].inet6 != 1 %}
+            {% if interfaces[intf].inet6  %}
             - {{ interfaces[intf].inet6 }}
             {% endif -%}
             {% endif -%}
@@ -69,10 +69,11 @@ interface {{intf}}
   ip ospf passive
   {% endif -%}
   {% if protocols.isis -%}
-  {% endif -%}
   ip router isis NET1
   ipv6 router isis NET1
   isis passive
+  {% endif -%}
+  
   {% endif -%}
   {% if interfaces[intf].ospf -%}
   {% if intf != 'lo0' -%}
